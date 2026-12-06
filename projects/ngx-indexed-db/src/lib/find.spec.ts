@@ -99,6 +99,20 @@ describe('find()', () => {
       expect(await names({ indexName: 'name', prefix: 'Zed' })).toEqual([]);
     });
 
+    it('includes keys that continue past prefix + "\\uffff"', async () => {
+      await firstValueFrom(
+        db.add<Person>('people', { name: 'Ad\uffffx' })
+      );
+      expect(await names({ indexName: 'name', prefix: 'Ad' })).toEqual(['Ada', 'Adam', 'Adele', 'Ad\uffffx']);
+    });
+
+    it('handles a prefix that ends with "\\uffff"', async () => {
+      await firstValueFrom(
+        db.bulkAdd<Person>('people', [{ name: 'A\uffff' }, { name: 'A\uffff\uffffz' }, { name: 'B' }])
+      );
+      expect(await names({ indexName: 'name', prefix: 'A\uffff' })).toEqual(['A\uffff', 'A\uffff\uffffz']);
+    });
+
     it('can be combined with a null query', async () => {
       expect(await names({ indexName: 'name', prefix: 'Ad', query: null })).toEqual(['Ada', 'Adam', 'Adele']);
     });
