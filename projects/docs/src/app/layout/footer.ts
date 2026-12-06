@@ -17,6 +17,12 @@ import { RouterLink } from '@angular/router';
           <a routerLink="/playground">Playground</a>
           <a href="https://github.com/assuncaocharles/ngx-indexed-db" target="_blank" rel="noopener">GitHub</a>
           <a href="https://www.npmjs.com/package/ngx-indexed-db" target="_blank" rel="noopener">npm</a>
+          <a
+            href="https://github.com/assuncaocharles/ngx-indexed-db/blob/master/CHANGELOG.md"
+            target="_blank"
+            rel="noopener"
+            >Changelog</a
+          >
         </nav>
         <p class="footer__note">
           Released under the MIT License. This site is built with Angular and prerendered using ngx-indexed-db's own SSR
