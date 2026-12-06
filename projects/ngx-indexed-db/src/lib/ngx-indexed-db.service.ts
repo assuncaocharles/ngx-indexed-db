@@ -819,7 +819,7 @@ export class NgxIndexedDBService {
           const objectStore = transaction.objectStore(storeName);
           const source: IDBObjectStore | IDBIndex =
             indexName === undefined ? objectStore : objectStore.index(indexName);
-          const range = prefix ? IDBKeyRange.bound(prefix, prefix + '\uffff') : query;
+          const range = prefix ? prefixRange(prefix) : query;
           const request = source.openCursor(range, direction);
 
           const data: T[] = [];
@@ -1014,4 +1014,21 @@ function findOptionsError<T>(options: FindOptions<T>): Error | undefined {
 function isVersionError(error: unknown): boolean {
   const target = (error as Event | undefined)?.target as IDBOpenDBRequest | undefined;
   return target?.error?.name === 'VersionError';
+}
+
+/**
+ * The key range of every string that starts with `prefix`. The exclusive upper bound is the smallest
+ * string greater than all of them: drop trailing '\uffff' code units, then increment the last one.
+ * (An inclusive `prefix + '\uffff'` bound would miss keys such as `prefix + '\uffff' + 'x'`.)
+ */
+function prefixRange(prefix: string): IDBKeyRange {
+  let end = prefix;
+  while (end.length > 0 && end.charCodeAt(end.length - 1) === 0xffff) {
+    end = end.slice(0, -1);
+  }
+  if (end.length === 0) {
+    return IDBKeyRange.lowerBound(prefix);
+  }
+  const upper = end.slice(0, -1) + String.fromCharCode(end.charCodeAt(end.length - 1) + 1);
+  return IDBKeyRange.bound(prefix, upper, false, true);
 }
