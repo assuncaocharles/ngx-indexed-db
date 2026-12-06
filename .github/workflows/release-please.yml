@@ -8,6 +8,8 @@ on:
   push:
     branches:
       - master
+  # Lets a maintainer re-run it from the Actions tab without pushing a commit.
+  workflow_dispatch:
 
 permissions:
   contents: write
