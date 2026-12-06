@@ -23,6 +23,8 @@ Guides, the full API reference (generated from the source) and a live playground
 - [API reference](https://assuncaocharles.github.io/ngx-indexed-db/api)
 - [Playground](https://assuncaocharles.github.io/ngx-indexed-db/playground)
 
+What changed in each version: [CHANGELOG.md](https://github.com/assuncaocharles/ngx-indexed-db/blob/master/CHANGELOG.md) and [GitHub Releases](https://github.com/assuncaocharles/ngx-indexed-db/releases).
+
 ## Features
 
 - **Observable API**: every operation returns a cold `Observable`; writes emit once their transaction has committed.

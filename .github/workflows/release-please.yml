@@ -1,0 +1,28 @@
+name: Release Please
+
+# On every push to master, opens or updates a "chore(release): x.y.z" PR that bumps the version
+# (root and library package.json, lockfile) and adds the CHANGELOG.md entry, generated from
+# Conventional Commits. Merging that PR tags vX.Y.Z and creates the GitHub Release; the Publish
+# workflow then publishes the new version to npm.
+on:
+  push:
+    branches:
+      - master
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: release-please
+  cancel-in-progress: false
+
+jobs:
+  release-please:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: googleapis/release-please-action@v4
+        with:
+          config-file: release-please-config.json
+          manifest-file: .release-please-manifest.json
