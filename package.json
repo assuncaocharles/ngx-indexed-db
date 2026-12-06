@@ -1,6 +1,6 @@
 {
   "name": "ngx-indexed-db",
-  "version": "23.2.0",
+  "version": "24.0.0",
   "files": [
     "dist/ngx-indexed-db/**/*"
   ],
